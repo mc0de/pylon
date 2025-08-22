@@ -19,6 +19,10 @@
                     <x-nav-link :href="route('tokens.index')" :active="request()->routeIs('tokens.index')">
                         {{ __('API tokens') }}
                     </x-nav-link>
+
+                    <x-nav-link :href="route('scramble.docs.ui')" :active="request()->routeIs('scramble.docs.ui')">
+                        {{ __('API Docs') }}
+                    </x-nav-link>
                 </div>
             </div>
 
