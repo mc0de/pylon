@@ -6,7 +6,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                        <x-better-application-logo class="block h-9 w-auto" />
                     </a>
                 </div>
 
@@ -18,6 +18,14 @@
 
                     <x-nav-link :href="route('tokens.index')" :active="request()->routeIs('tokens.index')">
                         {{ __('API tokens') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('webhooks.index')" :active="request()->routeIs('webhooks.index')">
+                        {{ __('Webhooks') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('horizon.index')" :active="request()->routeIs('horizon.index')">
+                        {{ __('Horizon') }}
                     </x-nav-link>
 
                     <x-nav-link :href="route('scramble.docs.ui')" :active="request()->routeIs('scramble.docs.ui')">

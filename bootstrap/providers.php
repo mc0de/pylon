@@ -1,8 +1,7 @@
 <?php
 
-use App\Services\Wallpaper\WallpaperServiceProvider;
-
 return [
     App\Providers\AppServiceProvider::class,
-    WallpaperServiceProvider::class,
+    App\Providers\HorizonServiceProvider::class,
+    App\Services\Wallpaper\WallpaperServiceProvider::class,
 ];
