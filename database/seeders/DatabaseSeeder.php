@@ -8,21 +8,27 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->runLocal();
+    }
 
-        if (app()->isLocal()) {
-            $user = User::factory()->create([
-                'name'  => 'Test User',
-                'email' => 'test@example.com',
-            ]);
-
-            $user->is_admin = true;
-            $user->save();
+    protected function runLocal(): void
+    {
+        if (! app()->isLocal()) {
+            return;
         }
+
+        $user = User::factory()->create([
+            'name'  => 'Test User',
+            'email' => 'test@example.com',
+        ]);
+
+        $user->is_admin = true;
+        $user->save();
+
+        $this->call([
+            CatSeeder::class,
+        ]);
     }
 }

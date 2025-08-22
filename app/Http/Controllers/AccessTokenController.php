@@ -29,13 +29,15 @@ class AccessTokenController extends Controller
 
     public function store(StoreAccessTokenRequest $request): RedirectResponse
     {
-        $name = $request->validated('name');
+        $name   = $request->validated('name');
+        $prefix = str(str()->random(6))->upper();
+        $prefix = $prefix . '-' . auth()->id();
 
-        $token = DB::transaction(function () use ($name) {
+        $token = DB::transaction(function () use ($name, $prefix) {
             $user = User::create([
                 'created_by'    => auth()->id(),
                 'name'          => $name,
-                'email'         => str()->password(24, symbols: false) . '@' . str(config('app.name'))->kebab(),
+                'email'         => $prefix . '@' . str(config('app.name'))->kebab(),
                 'password'      => '',
                 'is_api_client' => true,
             ]);
