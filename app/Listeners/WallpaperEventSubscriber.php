@@ -9,7 +9,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Queue\InteractsWithQueue;
 
-class WallpaperEventSubsriber implements ShouldQueue
+class WallpaperEventSubscriber implements ShouldQueue
 {
     use InteractsWithQueue;
 
